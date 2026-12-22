@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RailEase — Express Train Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🚆</span>
+        <div>
+          <h1>RailEase</h1>
+          <p class="tagline">Express Train Ticket Booking</p>
+        </div>
+      </div>
+      <span class="env-pill">Demo App • Static Front-End</span>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="panel">
+      <h2>Book Your Journey</h2>
+      <p class="hint">Select a train route, class, and passenger count to calculate your fare and generate an instant E-Ticket.</p>
+
+      <form id="booking-form" novalidate>
+        <div class="field">
+          <label for="route">Train &amp; Route</label>
+          <select id="route" name="route"></select>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="travel-class">Travel Class</label>
+            <select id="travel-class" name="travelClass">
+              <option value="Sleeper">Sleeper (1×)</option>
+              <option value="3AC" selected>3AC — AC 3 Tier (2×)</option>
+              <option value="2AC">2AC — AC 2 Tier (3×)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="passengers">Passengers (1–6)</label>
+            <input id="passengers" name="passengers" type="number" min="1" max="6" value="2" required>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="journey-date">Journey Date</label>
+            <input id="journey-date" name="journeyDate" type="date" required>
+          </div>
+
+          <div class="field">
+            <label for="passenger-name">Primary Passenger</label>
+            <input id="passenger-name" name="passengerName" type="text" placeholder="e.g., Aarav Sharma" required>
+          </div>
+        </div>
+
+        <div class="fare-preview">
+          <div>
+            <span class="preview-label">Estimated Total (incl. 5% GST)</span>
+            <span id="preview-discount" class="discount-pill" hidden></span>
+          </div>
+          <strong id="preview-amount">₹0.00</strong>
+        </div>
+
+        <p id="form-error" class="error-msg" hidden></p>
+
+        <button type="submit" class="btn-primary">Book Ticket</button>
+      </form>
+    </section>
+
+    <section id="ticket-card" class="panel ticket" hidden>
+      <div class="ticket-header">
+        <div>
+          <span class="ticket-badge">Confirmed E-Ticket</span>
+          <h2 id="t-route">Hyderabad → Kolkata</h2>
+          <p id="t-train" class="ticket-sub">Falaknuma Express (12704)</p>
+        </div>
+        <div class="pnr-box">
+          <span class="pnr-label">PNR</span>
+          <strong id="t-pnr">PNR-000000</strong>
+        </div>
+      </div>
+
+      <div class="ticket-grid">
+        <div><span class="meta-label">Passenger</span><strong id="t-passenger">—</strong></div>
+        <div><span class="meta-label">Journey Date</span><strong id="t-date">—</strong></div>
+        <div><span class="meta-label">Class &amp; Seats</span><strong id="t-class">—</strong></div>
+      </div>
+
+      <hr class="stub-divider">
+
+      <div class="fare-breakdown">
+        <div class="fare-row"><span>Base Fare</span><span id="t-subtotal">₹0.00</span></div>
+        <div id="t-discount-row" class="fare-row discount-row" hidden>
+          <span id="t-discount-label">Group Discount</span>
+          <span id="t-discount">-₹0.00</span>
+        </div>
+        <div class="fare-row"><span>GST (5%)</span><span id="t-gst">₹0.00</span></div>
+        <div class="fare-row fare-total"><span>Total Paid</span><strong id="t-total">₹0.00</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>RailEase • GitHub Actions CI/CD Onboarding Lab</span>
+      <span>Version: 0.1.0</span>
+    </div>
+  </footer>
+
+  <script src="booking.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
