@@ -43,6 +43,10 @@ function calculateTotalFare(baseFare, passengers, travelClass = "Sleeper", disco
   const total = roundMoney(discounted + gst);
   return { subtotal, discountPercent, discountAmount, gst, total };
 }
+function groupDiscount(passengers) {
+// 10% off when booking 4 or more tickets
+return passengers >= 4 ? 10 : 0; 
+}
 
 if (typeof module !== "undefined") {
   module.exports = {
@@ -52,5 +56,6 @@ if (typeof module !== "undefined") {
     calculateBaseFare,
     applyDiscount,
     calculateTotalFare,
+    groupDiscount,
   };
 }
