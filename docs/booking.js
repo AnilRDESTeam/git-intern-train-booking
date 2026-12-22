@@ -45,7 +45,7 @@ function calculateTotalFare(baseFare, passengers, travelClass = "Sleeper", disco
 }
 function groupDiscount(passengers) {
 // 10% off when booking 4 or more tickets
-return passengers > 4 ? 10 : 0;   // ← BUG: off-by-one (should be passengers >/ 4)
+return passengers >= 4 ? 10 : 0; 
 }
 
 if (typeof module !== "undefined") {
