@@ -4,6 +4,7 @@ const {
   calculateBaseFare,
   applyDiscount,
   calculateTotalFare,
+  groupDiscount,
 } = require("../docs/booking.js");
 
 test("calculates base fare for Sleeper and 3AC", () => {
@@ -26,4 +27,11 @@ test("calculates total fare including 5% GST", () => {
   assert.equal(result.subtotal, 1000);
   assert.equal(result.gst, 50);
   assert.equal(result.total, 1050);
+});
+
+test("gives 10% group discount for 4 or more passengers", () => {
+  assert.equal(groupDiscount(4), 10);
+});
+test("gives no group discount for fewer than 4 passengers", () => {
+  assert.equal(groupDiscount(3), 0);
 });
